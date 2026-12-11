@@ -348,3 +348,7 @@ button { font: inherit; }
   .project-grid { grid-template-columns: 1fr; }
   [data-device="mobile"] .project-viewport { aspect-ratio: 4 / 5; max-height: 480px; }
 }
+
+@media (min-width: 901px) {
+  .project-bobo { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; align-items: center; }
+}

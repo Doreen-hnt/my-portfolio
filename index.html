@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=work-20261127">
+    <link rel="stylesheet" href="./style.css?v=bobo-case">
     <script src="./script.js?v=work-20261127" defer></script>
   </head>
   <body>
@@ -63,6 +63,27 @@
           <p class="section-aside">Откройте мобильное превью или посмотрите сайт целиком.</p>
         </div>
         <div class="project-grid">
+          <article class="project-card project-bobo reveal" aria-labelledby="project-bobo-title">
+            <div class="project-preview" data-project-preview data-device="desktop">
+              <div class="project-toolbar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="preview-controls" role="group" aria-label="Версия сайта bo-bo" hidden>
+                  <button type="button" data-device="desktop" aria-pressed="true" aria-controls="preview-bobo">Компьютер</button>
+                  <button type="button" data-device="mobile" aria-pressed="false" aria-controls="preview-bobo">Телефон</button>
+                </div>
+              </div>
+              <div class="project-viewport" id="preview-bobo">
+                <img class="preview-desktop" src="./assets/bobo-desktop.webp" width="1200" height="760" alt="Главная страница bo-bo на компьютере" loading="lazy" decoding="async">
+                <img class="preview-mobile" src="./assets/bobo-mobile.webp" width="780" height="1180" alt="Форма бронирования столика в bo-bo на телефоне" loading="lazy" decoding="async" hidden>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-kind">Ресторан в Подольске <span>·</span> Редизайн и автоматизация</p>
+              <h3 id="project-bobo-title">bo-bo</h3>
+              <p>Обновил сайт ресторана и настроил бронирование столиков. Гость выбирает дату и время с учётом расписания заведения, а администратор получает заявку с контактами гостя в Telegram.</p>
+              <a class="text-link" href="https://bobopodolsk.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт bo-bo в новой вкладке">Открыть сайт</a>
+            </div>
+          </article>
           <article class="project-card project-coffee reveal" aria-labelledby="project-coffee-title">
             <div class="project-preview" data-project-preview data-device="desktop">
               <div class="project-toolbar">
