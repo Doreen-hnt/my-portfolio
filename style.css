@@ -398,8 +398,39 @@ footer svg { transform: rotate(180deg); color: var(--accent) }
   .project:first-child h3 { font-size: 40px }
   .info h3 { margin: 10px 0 14px }
   .info p:not(.label) { margin-bottom: 10px }
-  .visual[data-device="mobile"] .screen { aspect-ratio: 4/5; max-height: 470px; margin-right: 42px }
-  .visual[data-device="mobile"] .screen img { max-width: 100%; object-fit: contain }
+  .project .visual[data-device] { display: flex; flex-direction: column; background: transparent }
+  .visual[data-device] .devices {
+    position: static;
+    order: -1;
+    flex-direction: row;
+    margin: 0 auto 14px;
+    width: min(100%, 315px);
+  }
+  .devices button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 44px;
+    border-radius: 30px;
+    font-size: 13px;
+  }
+  .devices button::after { content: attr(aria-label) }
+  .visual[data-device="mobile"] .screen {
+    width: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    background: none;
+  }
+  .visual .screen .preview-mobile {
+    position: static;
+    width: auto;
+    max-width: 100%;
+    max-height: min(68svh, 570px);
+    height: auto;
+    object-fit: contain;
+  }
   .services { margin-top: 26px }
   summary { grid-template-columns: 1fr auto; gap: 9px; font-size: clamp(22px,6.16vw,32px); padding-block: 24px }
   .price { grid-column: 1; font-size: 15px; color: var(--muted) }

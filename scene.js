@@ -140,9 +140,9 @@
   gl.enable(gl.CULL_FACE);
   canvas.hidden = false;
   canvas.tabIndex = 0;
-  let quality = Math.min(1.65, devicePixelRatio);
+  let quality = Math.min(1.25, devicePixelRatio);
   function resize() {
-    const size = Math.min(1152, Math.round(canvas.clientWidth * quality));
+    const size = Math.min(880, Math.round(canvas.clientWidth * quality));
     if (canvas.width !== size) {
       canvas.width = canvas.height = size;
       gl.viewport(0, 0, size, size);
@@ -157,11 +157,15 @@
   function draw(now) {
     frame = null;
     if (!visible || document.hidden) return;
+    if (!reduced() && !onDemand && last && now - last < 1000/60 - 2) {
+      start();
+      return;
+    }
     const dt = last ? Math.min(160, now - last) : 16;
     last = now;
     if (!onDemand && !reduced()) {
-      slow = dt > 38 ? slow + 1 : Math.max(0, slow - .5);
-      if (slow >= 6) {
+      slow = dt > 23 ? slow + 1 : Math.max(0, slow - .5);
+      if (slow >= 4) {
         if (quality > .9) {
           quality = Math.max(.9, quality * .72);
           resize();
