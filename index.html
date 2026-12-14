@@ -3,269 +3,224 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a0a0a">
-    <meta name="description" content="Мы создаём современные сайты для малого бизнеса в России: продуманный дизайн, адаптивная вёрстка и удобный путь к заявке. Обсудим ваш проект.">
+    <meta name="theme-color" content="#090a09">
+    <title>Doreen — разработка сайтов, автоматизация и продвижение</title>
+    <meta name="description" content="Создаю лендинги и многостраничные сайты для малого бизнеса, обновляю дизайн, автоматизирую заявки и помогаю с продвижением. Проекты, цены и контакты.">
     <meta property="og:title" content="Doreen — сайты для бизнеса">
-    <meta property="og:description" content="Современные сайты для малого бизнеса. Продуманный дизайн и внимание к деталям.">
+    <meta property="og:description" content="Разработка, редизайн, автоматизация и продвижение сайтов. Посмотрите работы и попробуйте демо обработки заявок.">
     <meta property="og:type" content="website">
-    <title>Doreen — сайты для бизнеса</title>
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=bobo-case">
-    <script src="./script.js?v=work-20261127" defer></script>
+    <link rel="canonical" href="https://doreenweb.ru/">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
+    <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css?v=motion1">
+    <script defer src="./script.js?v=motion1"></script>
+    <script defer src="./scene.js?v=motion1"></script>
   </head>
   <body>
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <a class="skip-link" href="#main">Перейти к содержимому</a>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="wordmark" href="#home" aria-label="Doreen — на главную">Doreen<span class="wordmark-dot">.</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Открыть меню">
-          <span></span><span></span>
-        </button>
-        <nav class="navigation" id="primary-navigation" aria-label="Главная навигация">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+      <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="rotate" viewBox="0 0 24 24"><path d="M6 17c-3-1-4-3-4-5 0-3 4-5 10-5s10 2 10 5-4 5-10 5H9m3-3-3 3 3 3"/></symbol>
+      <symbol id="plane" viewBox="0 0 24 24"><path d="M21 3 3 11l7 3 3 7 8-18ZM10 14 21 3"/></symbol>
+    </svg>
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <a class="skip" href="#main">К содержимому</a>
+    <header>
+      <div class="wrap bar">
+        <a class="wordmark" href="#home" aria-label="Doreen — на главную">Doreen<span>.</span></a>
+        <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню" hidden><span></span><span></span></button>
+        <nav id="navigation" aria-label="Основное меню">
           <a href="#work">Проекты</a>
           <a href="#services">Услуги</a>
+          <a href="#demo">Демо</a>
           <a href="#about">Обо мне</a>
-          <a class="nav-contact" href="#contact">Связаться <span aria-hidden="true">↗</span></a>
         </nav>
+        <a class="contact-link magnet" href="#contact">Связаться <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
+      <div class="progress"></div>
     </header>
-
     <main id="main">
-      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Независимый веб-разработчик <span class="eyebrow-divider">/</span> Открыт к новым проектам</p>
-          <h1 id="hero-title">Создаю сайты, которые помогают бизнесу <span>расти<span class="accent-period">.</span></span></h1>
-          <div class="hero-bottom">
-            <p class="hero-intro">Современные сайты для малого бизнеса в России. С заботой о деталях и фокусом на заявки.</p>
-            <a class="text-link" href="#work">Смотреть проекты <span aria-hidden="true">↓</span></a>
+      <section id="home" class="wrap hero" aria-labelledby="headline">
+        <div class="copy">
+          <p class="label available"><span></span>Открыт к новым проектам</p>
+          <h1 id="headline"><span><b>Сайты для</b></span> <span><b>бизнеса.</b></span></h1>
+          <p class="lead">Создаю и обновляю сайты, автоматизирую работу с заявками и помогаю с продвижением в поиске.</p>
+          <div class="actions">
+            <a class="primary magnet" href="#contact">Обсудить проект <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="work-link" href="#work">Смотреть проекты <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-core"><span>D</span></div>
-          <span class="art-coordinate coordinate-top">ДИЗАЙН<br>И ФУНКЦИЯ</span>
-          <span class="art-coordinate coordinate-bottom">СВОЙ ПУТЬ<br>СВОЙ ПОДХОД</span>
-          <span class="art-cross">+</span>
+        <div class="art">
+          <div class="sculpture">
+            <img class="poster" src="./assets/monogram.webp" alt="" width="900" height="900">
+            <canvas id="monogram" aria-label="Вращать букву D" role="slider" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" hidden></canvas>
+          </div>
+          <span class="hint label" hidden><svg class="icon" aria-hidden="true"><use href="#rotate"/></svg> <span>Потяните, чтобы вращать</span></span>
         </div>
-        <div class="hero-index"><span>01</span><span class="index-line"></span><span>ЛИСТАЙТЕ ДАЛЬШЕ</span></div>
+        <div class="rail label">
+          <a href="#work"><svg class="icon" aria-hidden="true"><use href="#down"/></svg> Листайте вниз</a>
+          <span class="rule"></span>
+          <button id="motion" aria-pressed="true" hidden><i aria-hidden="true"></i> Анимация</button>
+        </div>
       </section>
-
-      <section class="work section-wrap section-space" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <h2 id="work-title">Проекты</h2>
-          <p class="section-aside">Откройте мобильное превью или посмотрите сайт целиком.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card project-bobo reveal" aria-labelledby="project-bobo-title">
-            <div class="project-preview" data-project-preview data-device="desktop">
-              <div class="project-toolbar">
-                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="preview-controls" role="group" aria-label="Версия сайта bo-bo" hidden>
-                  <button type="button" data-device="desktop" aria-pressed="true" aria-controls="preview-bobo">Компьютер</button>
-                  <button type="button" data-device="mobile" aria-pressed="false" aria-controls="preview-bobo">Телефон</button>
-                </div>
-              </div>
-              <div class="project-viewport" id="preview-bobo">
+      <section class="wrap block" id="work" aria-labelledby="work-title">
+        <h2 class="reveal" id="work-title">Проекты<span>.</span></h2>
+        <div class="showcase">
+          <article class="project reveal" aria-labelledby="bobo-name">
+            <div class="visual" data-device="desktop">
+              <div class="screen" id="preview-bobo">
                 <img class="preview-desktop" src="./assets/bobo-desktop.webp" width="1200" height="760" alt="Главная страница bo-bo на компьютере" loading="lazy" decoding="async">
                 <img class="preview-mobile" src="./assets/bobo-mobile.webp" width="780" height="1180" alt="Форма бронирования столика в bo-bo на телефоне" loading="lazy" decoding="async" hidden>
               </div>
+              <div class="devices" role="group" aria-label="Версия сайта bo-bo" hidden>
+                <button data-device="desktop" aria-pressed="true" aria-controls="preview-bobo" aria-label="Компьютер" title="Компьютер"><svg class="icon" aria-hidden="true"><use href="#desktop"/></svg></button>
+                <button data-device="mobile" aria-pressed="false" aria-controls="preview-bobo" aria-label="Телефон" title="Телефон"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button>
+              </div>
             </div>
-            <div class="project-info">
-              <p class="project-kind">Ресторан в Подольске <span>·</span> Редизайн и автоматизация</p>
-              <h3 id="project-bobo-title">bo-bo</h3>
+            <div class="info">
+              <p class="label">Клиентский проект · Ресторан</p>
+              <h3 id="bobo-name">bo-bo</h3>
               <p>Обновил сайт ресторана и настроил бронирование столиков. Гость выбирает дату и время с учётом расписания заведения, а администратор получает заявку с контактами гостя в Telegram.</p>
-              <a class="text-link" href="https://bobopodolsk.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт bo-bo в новой вкладке">Открыть сайт</a>
+              <a class="link" href="https://bobopodolsk.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть bo-bo в новой вкладке">Открыть сайт <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </article>
-          <article class="project-card project-coffee reveal" aria-labelledby="project-coffee-title">
-            <div class="project-preview" data-project-preview data-device="desktop">
-              <div class="project-toolbar">
-                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="preview-controls" role="group" aria-label="Версия сайта Coffee House" hidden>
-                  <button type="button" data-device="desktop" aria-pressed="true" aria-controls="preview-coffee">Компьютер</button>
-                  <button type="button" data-device="mobile" aria-pressed="false" aria-controls="preview-coffee">Телефон</button>
-                </div>
-              </div>
-              <div class="project-viewport" id="preview-coffee">
+          <article class="project reveal" aria-labelledby="coffee-name">
+            <div class="visual" data-device="desktop">
+              <div class="screen" id="preview-coffee">
                 <img class="preview-desktop" src="./assets/coffee-desktop.webp" width="1200" height="760" alt="Главная страница Coffee House на компьютере" loading="lazy" decoding="async">
                 <img class="preview-mobile" src="./assets/coffee-mobile.webp" width="780" height="1180" alt="Главная страница Coffee House на телефоне" loading="lazy" decoding="async" hidden>
               </div>
+              <div class="devices" role="group" aria-label="Версия сайта Coffee House" hidden>
+                <button data-device="desktop" aria-pressed="true" aria-controls="preview-coffee" aria-label="Компьютер" title="Компьютер"><svg class="icon" aria-hidden="true"><use href="#desktop"/></svg></button>
+                <button data-device="mobile" aria-pressed="false" aria-controls="preview-coffee" aria-label="Телефон" title="Телефон"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button>
+              </div>
             </div>
-            <div class="project-info">
-              <p class="project-kind">Кофейня <span>·</span> Концепт</p>
-              <h3 id="project-coffee-title">Coffee House</h3>
+            <div class="info">
+              <p class="label">Концепт · Кофейня</p>
+              <h3 id="coffee-name">Coffee House</h3>
               <p>Продумал главную страницу кофейни. Вынес меню, адрес и контакты в навигацию, чтобы гость мог быстро спланировать визит.</p>
-              <a class="text-link" href="https://doreen-hnt.github.io/coffee-house/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо Coffee House в новой вкладке">Открыть демо</a>
+              <a class="link" href="https://doreen-hnt.github.io/coffee-house/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Coffee House в новой вкладке">Открыть демо <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </article>
-          <article class="project-card project-barber reveal" aria-labelledby="project-barber-title">
-            <div class="project-preview" data-project-preview data-device="desktop">
-              <div class="project-toolbar">
-                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="preview-controls" role="group" aria-label="Версия сайта GENTLEMEN’S CLUB" hidden>
-                  <button type="button" data-device="desktop" aria-pressed="true" aria-controls="preview-barber">Компьютер</button>
-                  <button type="button" data-device="mobile" aria-pressed="false" aria-controls="preview-barber">Телефон</button>
-                </div>
-              </div>
-              <div class="project-viewport" id="preview-barber">
+          <article class="project reveal" aria-labelledby="barber-name">
+            <div class="visual" data-device="desktop">
+              <div class="screen" id="preview-barber">
                 <img class="preview-desktop" src="./assets/barber-desktop.webp" width="1200" height="760" alt="Главная страница GENTLEMEN’S CLUB на компьютере" loading="lazy" decoding="async">
                 <img class="preview-mobile" src="./assets/barber-mobile.webp" width="780" height="1180" alt="Главная страница GENTLEMEN’S CLUB на телефоне" loading="lazy" decoding="async" hidden>
               </div>
+              <div class="devices" role="group" aria-label="Версия сайта GENTLEMEN’S CLUB" hidden>
+                <button data-device="desktop" aria-pressed="true" aria-controls="preview-barber" aria-label="Компьютер" title="Компьютер"><svg class="icon" aria-hidden="true"><use href="#desktop"/></svg></button>
+                <button data-device="mobile" aria-pressed="false" aria-controls="preview-barber" aria-label="Телефон" title="Телефон"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button>
+              </div>
             </div>
-            <div class="project-info">
-              <p class="project-kind">Барбершоп <span>·</span> Концепт</p>
-              <h3 id="project-barber-title">GENTLEMEN’S CLUB</h3>
+            <div class="info">
+              <p class="label">Концепт · Барбершоп</p>
+              <h3 id="barber-name">Gentlemen’s Club</h3>
               <p>Собрал сайт барбершопа с акцентом на услуги и мастеров. Разместил кнопку записи уже на первом экране.</p>
-              <a class="text-link" href="https://doreen-hnt.github.io/kase-GENTLEMEN-S-CLUB/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо GENTLEMEN’S CLUB в новой вкладке">Открыть демо</a>
+              <a class="link" href="https://doreen-hnt.github.io/kase-GENTLEMEN-S-CLUB/" target="_blank" rel="noopener noreferrer" aria-label="Открыть GENTLEMEN’S CLUB в новой вкладке">Открыть демо <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </article>
-        </div>
-        <aside class="value-panel reveal" aria-labelledby="value-title">
-          <div class="value-copy">
-            <h3 id="value-title">Ваш бизнес. Ваш стиль. Ваш сайт.</h3>
-            <p>Помогаю небольшим бизнесам получить современное представительство в интернете, чтобы клиентам было проще познакомиться с услугами, изучить предложения и связаться с вами.</p>
-          </div>
-          <ul class="value-list" aria-label="Что вы получите">
-            <li>Удобно на телефоне</li>
-            <li>Продуманный дизайн под ваш бизнес</li>
-            <li>Понятная структура и контакты</li>
-            <li>Готовый сайт с публикацией</li>
-          </ul>
-        </aside>
-      </section>
-
-      <section class="services section-wrap section-space" id="services" aria-labelledby="services-title">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow"><span class="section-number">02</span> Чем могу помочь</p>
-            <h2 id="services-title">Понятная стоимость.<br><span class="muted-heading">Продуманный результат.</span></h2>
-          </div>
-          <p class="section-aside">Выберите формат, с которого начнём. Каждый проект адаптируется под ваши задачи.</p>
-        </div>
-        <div class="pricing-grid" aria-label="Прайс-лист услуг">
-          <article class="pricing-card reveal">
-            <div class="pricing-card-top">
-              <span class="pricing-index">01</span>
-              <h3>Лендинг с нуля</h3>
-            </div>
-            <p class="pricing-price">от 15 000 <span>₽</span></p>
-            <p class="pricing-description">Создам одну страницу для вашей услуги, продукта или события — от структуры и дизайна до публикации.</p>
-            <ul class="pricing-list">
-              <li>Индивидуальный визуальный стиль</li>
-              <li>Продуманная структура страницы</li>
-              <li>Презентация услуг или продукта</li>
-              <li>Кнопки связи и призыва к действию</li>
-              <li>Адаптация под смартфоны, планшеты и компьютеры</li>
-              <li>Базовые анимации и интерактивность</li>
-              <li>Публикация готового сайта</li>
-            </ul>
-          </article>
-
-          <article class="pricing-card pricing-card-featured reveal">
-            <div class="pricing-card-top">
-              <span class="pricing-index">02</span>
-              <h3>Многостраничный сайт</h3>
-            </div>
-            <p class="pricing-price">от 20 000 <span>₽</span></p>
-            <p class="pricing-description">Соберу главную и отдельные страницы для услуг, информации о компании и контактов. Количество страниц согласуем до начала работы.</p>
-            <ul class="pricing-list">
-              <li>Дизайн в стиле бизнеса</li>
-              <li>Структура сайта и навигация</li>
-              <li>Разделы о компании, услугах и контактах</li>
-              <li>Адаптивная верстка</li>
-              <li>Интерактивные элементы</li>
-              <li>Кнопки связи</li>
-              <li>Публикация сайта</li>
-            </ul>
-          </article>
-
-          <article class="pricing-card reveal">
-            <div class="pricing-card-top">
-              <span class="pricing-index">03</span>
-              <h3>Редизайн сайта</h3>
-            </div>
-            <p class="pricing-price">от 10 000 <span>₽</span></p>
-            <p class="pricing-description">Обновлю дизайн и мобильную версию существующего сайта. Стартовая цена указана за одну страницу с готовым контентом.</p>
-            <ul class="pricing-list">
-              <li>Анализ текущего дизайна</li>
-              <li>Обновление визуального стиля</li>
-              <li>Улучшение структуры и расположения элементов</li>
-              <li>Повышение удобства использования</li>
-              <li>Адаптация под мобильные устройства</li>
-              <li>Улучшение визуальной подачи контента</li>
-            </ul>
-          </article>
-          <article class="pricing-card pricing-automation reveal">
-            <div class="pricing-card-top">
-              <span class="pricing-index">04</span>
-              <h3>Автоматизация заявок</h3>
-            </div>
-            <p class="pricing-price">По задаче</p>
-            <p class="pricing-description">Настройка автоматизированных процессов, которые сокращают ручную работу, экономят время и упрощают взаимодействие с клиентами.</p>
-          </article>
-        </div>
-        <div class="pricing-footer reveal">
-          <p>Стоимость зависит от сложности, объёма и функционала проекта. Финальную цену согласуем до начала работы.</p>
-          <a class="pricing-button" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="process-block" aria-labelledby="process-title">
-          <div class="process-heading">
-            <div>
-              <p class="eyebrow">Понятный процесс</p>
-              <h3 id="process-title">От обсуждения<br>до запуска.</h3>
-            </div>
-            <p class="process-intro">Все ключевые решения согласуем по шагам — от структуры до финальной проверки.</p>
-          </div>
-          <ol class="process-list" aria-label="Этапы работы">
-            <li class="process-step reveal"><span class="process-number">01</span><span class="process-label">Обсуждаем задачу</span><span class="process-arrow" aria-hidden="true">→</span></li>
-            <li class="process-step reveal"><span class="process-number">02</span><span class="process-label">Согласовываем структуру</span><span class="process-arrow" aria-hidden="true">→</span></li>
-            <li class="process-step reveal"><span class="process-number">03</span><span class="process-label">Создаю сайт</span><span class="process-arrow" aria-hidden="true">→</span></li>
-            <li class="process-step reveal"><span class="process-number">04</span><span class="process-label">Проверяем и публикуем</span><span class="process-arrow" aria-hidden="true">✓</span></li>
-          </ol>
         </div>
       </section>
-
-      <section class="about section-wrap section-space" id="about" aria-labelledby="about-title">
-        <div class="about-marker reveal"><span class="marker-frame">D<span>.</span></span><span class="marker-caption">НЕБОЛЬШАЯ СТУДИЯ<br>С БОЛЬШИМ ВНИМАНИЕМ.</span></div>
-        <div class="about-copy reveal">
-          <p class="eyebrow"><span class="section-number">03</span> Немного обо мне</p>
-          <h2 id="about-title">Люблю ясные идеи.<br><span class="muted-heading">Ценю внимание к деталям.</span></h2>
-          <div class="about-body">
-            <p>Я начинающий независимый веб-разработчик. Создаю понятные и выразительные сайты для малого бизнеса и локальных проектов.</p>
-            <p>Работаю с современными инструментами и использую ИИ как помощника в поиске идей и повседневных задачах. При этом лично отвечаю за структуру, визуальные детали, адаптивность и удобство сайта.</p>
-          </div>
-          <a class="text-link" href="#contact">Есть идея для сайта? <span aria-hidden="true">↗</span></a>
+      <section class="wrap block" id="services" aria-labelledby="services-title">
+        <div class="section-head reveal">
+          <h2 id="services-title">Услуги и цены<span>.</span></h2>
+          <p>Нажмите на услугу, чтобы узнать, что входит в стоимость.</p>
+        </div>
+        <div class="services">
+          <details class="reveal" name="services">
+            <summary><span>Редизайн сайта</span><span class="price">от 10 000 ₽</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="description">
+              <p>Разберу, где посетителям трудно найти информацию или оставить заявку. Обновлю структуру, дизайн и мобильную версию. Стартовая цена — за одну страницу с готовым контентом.</p>
+              <a class="link" href="#contact">Обсудить проект <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+          <details class="reveal" name="services">
+            <summary><span>Лендинг</span><span class="price">от 15 000 ₽</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="description">
+              <p>Соберу на одной странице всё, что нужно клиенту для решения о покупке. Покажу продукт, отвечу на частые вопросы и добавлю форму заявки. Адаптирую страницу под телефоны и опубликую.</p>
+              <a class="link" href="#contact">Обсудить проект <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+          <details class="reveal" name="services">
+            <summary><span>Многостраничный сайт</span><span class="price">от 20 000 ₽</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="description">
+              <p>Если у вас несколько направлений, сделаю отдельную страницу для каждого. Свяжу их навигацией, добавлю информацию о компании и контакты. Количество страниц и содержание согласуем до старта.</p>
+              <a class="link" href="#contact">Обсудить проект <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+          <details class="reveal" name="services">
+            <summary><span>Автоматизация</span><span class="price">Договорная цена</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="description">
+              <p>Настрою онлайн-запись, обработку заявок и уведомления в Telegram. Свяжу сайт с вашими сервисами, чтобы сотрудникам не приходилось переносить данные вручную.</p>
+              <a class="link" href="#demo">Попробовать демо <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+          <details class="reveal" name="services">
+            <summary><span>Продвижение сайтов</span><span class="price">Договорная цена</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="description">
+              <p>Проверю, видят ли поисковые системы ваши страницы, улучшу скорость загрузки и настрою базовое SEO. Подключу аналитику, чтобы вы видели, откуда приходят посетители и какие страницы приводят к заявкам.</p>
+              <a class="link" href="#contact">Обсудить проект <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
         </div>
       </section>
-
-      <section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
-        <div class="contact-topline"><p class="eyebrow"><span class="section-number">04</span> На связи</p><span class="contact-note">ОБСУДИМ ВАШ ПРОЕКТ?</span></div>
-        <h2 id="contact-title">Давайте создадим<br><span>что-то важное.</span></h2>
-        <div class="contact-bottom">
-          <p>Расскажите о задаче или просто поделитесь идеей. Выберите удобный способ связи — отвечу лично.</p>
-          <div class="contact-options">
-            <a class="contact-button" href="tel:+79969966333"><span><small>ПОЗВОНИТЬ</small>+7 (996) 996-63-33</span><span aria-hidden="true">↗</span></a>
-            <a class="contact-button telegram-button" href="https://t.me/N0_RUL3S" target="_blank" rel="noopener noreferrer"><span><small>НАПИСАТЬ В TELEGRAM</small>@N0_RUL3S</span><span aria-hidden="true">↗</span></a>
+      <section class="wrap block" id="demo" aria-labelledby="demo-title">
+        <div class="demo-intro reveal">
+          <p class="label">Демо автоматизации</p>
+          <h2 id="demo-title">Из заявки<br>в Telegram<span>.</span></h2>
+          <p>Клиент выбирает услугу на сайте. Бот собирает детали заявки и передаёт их вам в Telegram. <span id="try-demo" hidden>Попробуйте на тестовых данных.</span></p>
+        </div>
+        <noscript><p>Для интерактивного примера включите JavaScript.</p></noscript>
+        <div class="simulator reveal" hidden>
+          <div class="request">
+            <label for="service">Услуга</label>
+            <select id="service">
+              <option>Редизайн сайта</option>
+              <option>Лендинг</option>
+              <option>Автоматизация</option>
+              <option>Продвижение сайта</option>
+              <option>Многостраничный сайт</option>
+            </select>
+            <button type="button" class="primary" id="send">Запустить демо <svg class="icon" aria-hidden="true"><use href="#plane"/></svg></button>
           </div>
+          <div class="route" aria-hidden="true"><i></i></div>
+          <div class="notification" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>
+            <div><strong>Telegram</strong><p>Здесь появится заявка</p></div>
+          </div>
+          <p class="note">Симуляция в браузере без отправки сообщений</p>
+        </div>
+      </section>
+      <section class="wrap block" id="about" aria-labelledby="about-title">
+        <div class="reveal">
+          <p class="label">Обо мне</p>
+          <h2 id="about-title">Я Иван<span>.</span></h2>
+          <p>Я независимый веб-разработчик. Работаю с малым бизнесом и веду проект от первой идеи до запуска. Использую ИИ для поиска решений и разработки. Дизайн, код и работу сайта проверяю лично.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><h3>Обсуждаем задачу</h3><p>Уточняем, кто ваши клиенты и что им нужно сделать на сайте.</p></li>
+          <li class="reveal"><h3>Согласуем план</h3><p>Показываю структуру и макет. Фиксируем объём работ, сроки и стоимость.</p></li>
+          <li class="reveal"><h3>Собираю сайт</h3><p>Верстаю страницы, подключаю нужные сервисы и отправляю ссылку для проверки.</p></li>
+          <li class="reveal"><h3>Запускаем</h3><p>Проверяем сайт на телефоне и компьютере. После вашего одобрения публикую его на вашем домене.</p></li>
+        </ol>
+      </section>
+      <section class="wrap" id="contact" aria-labelledby="contact-title">
+        <p class="label available reveal"><span></span>Открыт к новым проектам</p>
+        <h2 class="reveal" id="contact-title">Обсудим <span>проект?</span></h2>
+        <div class="actions reveal">
+          <a class="primary magnet" href="https://t.me/N0_RUL3S?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="tel:+79969966333">+7 (996) 996-63-33 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
     </main>
-
-    <footer class="site-footer section-wrap">
-      <a class="wordmark footer-wordmark" href="#home">Doreen<span class="wordmark-dot">.</span></a>
-      <p>Веб-разработчик<br><span>Сайты, созданные с вниманием.</span></p>
-      <nav class="footer-nav" aria-label="Навигация в подвале сайта">
-        <a href="#work">Проекты</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
-      </nav>
-      <span class="copyright">© <span id="current-year">2026</span> Doreen</span>
-      <a class="back-top" href="#home">Наверх ↑</a>
+    <footer class="wrap">
+      <a class="wordmark" href="#home" aria-label="Doreen — на главную">Doreen<span>.</span></a>
+      <small>© <span id="year">2026</span> Иван</small>
+      <a href="#home">Наверх <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </footer>
   </body>
 </html>
