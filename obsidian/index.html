@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OBSIDIAN — студия детейлинга</title>
 <meta name="description" content="Интерактивная концепция студии детейлинга. Сравните эффект полировки и соберите свой комплекс ухода за автомобилем.">
-<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+<link rel="stylesheet" href="studio.css?v=paint2"><script defer src="studio.js?v=paint2"></script>
 </head>
 <body>
 <main>
@@ -30,12 +30,15 @@
 <div id="list"></div></div></section>
 <section class="block" id="finish"><small>02 / До и после</small><h2>Эффект полировки<span>.</span></h2>
 <div class="split">
-<img src="10.webp" alt="Кузов автомобиля с глубоким блеском">
-<div class="before"><img src="10.webp" alt=""></div>
-<strong>До</strong><strong>После</strong><div class="line"><b>↔</b></div>
-<input type="range" min="0" max="100" value="48" aria-label="Доля изображения до полировки">
+<div class="paint after" role="img" aria-label="После полировки. Чёткое отражение лампы на гладком лаке"></div>
+<div class="before"><div class="paint" role="img" aria-label="До полировки. Мелкие круговые царапины вокруг блика"></div></div>
+<strong>До</strong><strong>После</strong><div class="line" aria-hidden="true"><b>↔</b></div>
+<input type="range" min="0" max="100" value="50" aria-label="Доля изображения до полировки" aria-describedby="hint">
 </div>
-<p>Двигайте разделитель, чтобы сравнить блеск и контраст. Эффект смоделирован на одной фотографии.</p></section>
+<div class="compare"><div role="group" aria-label="Режим сравнения"><button data-cut="100">До</button><button data-cut="50">Сравнить</button><button data-cut="0">После</button></div>
+<button id="zoom" aria-pressed="false">＋ Увеличить</button></div>
+<p id="hint">Потяните разделитель и посмотрите на отражение лампы. Слева вокруг блика видны мелкие царапины, справа лак гладкий.</p>
+<div class="note">ИИ-визуализация эффекта полировки</div></section>
 <section class="block" id="estimate"><small>03 / Стоимость</small><h2>Соберите комплекс<span>.</span></h2>
 <div class="layout"><div><label for="type">Класс автомобиля</label><select id="type"><option value="1">Купе или седан</option><option value="1.2">Кроссовер</option><option value="1.4">Внедорожник</option></select>
 <div id="options"></div></div>

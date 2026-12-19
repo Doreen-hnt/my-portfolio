@@ -20,7 +20,27 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.onpointermove=e=
  const rect=hero.getBoundingClientRect();
  hero.style.setProperty('--x',e.clientX+'px');hero.style.setProperty('--y',e.clientY-rect.top+'px');
 };
-$('.split input').oninput=e=>$('.split').style.setProperty('--cut',e.target.value+'%');
+const split=$('.split'), slider=$('.split input'), modes=document.querySelectorAll('[data-cut]');
+function compare(value){
+ const cut=Number(value);
+ slider.value=cut;
+ split.style.setProperty('--cut',cut+'%');
+ slider.setAttribute('aria-valuetext',cut+'% до, '+(100-cut)+'% после');
+ const margin=100*105/split.clientWidth;
+ split.querySelector('strong').hidden=cut<margin;
+ split.querySelector('strong+strong').hidden=100-cut<margin;
+ $('.line').hidden=cut===0||cut===100;
+ modes.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.cut)===cut));
+}
+slider.oninput=()=>compare(slider.value);
+modes.forEach(btn=>btn.onclick=()=>compare(btn.dataset.cut));
+$('#zoom').onclick=e=>{
+ const active=split.classList.toggle('zoomed');
+ e.currentTarget.setAttribute('aria-pressed',active);
+ e.currentTarget.textContent=active?'− Уменьшить':'＋ Увеличить';
+};
+compare(slider.value);
+window.addEventListener('resize',()=>compare(slider.value));
 const services=[
  ['Керамика',18000,12,9,'После очистки и обезжиривания наносим защитное покрытие. Вода собирается в капли, кузов проще мыть.'],
  ['Полировка',14000,8,10,'Осматриваем покрытие под направленным светом. Подбираем пасту на тестовом участке, чтобы убрать мелкие царапины и вернуть лаку блеск.'],
