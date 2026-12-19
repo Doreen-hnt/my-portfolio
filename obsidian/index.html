@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBSIDIAN — студия детейлинга</title>
+<meta name="description" content="Интерактивная концепция студии детейлинга. Сравните эффект полировки и соберите свой комплекс ухода за автомобилем.">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body>
+<main>
+<section class="hero" id="top">
+<div class="photos">
+<img src="8.webp" alt="Заднее крыло тёмного купе Porsche" class="active" fetchpriority="high">
+<img src="9.webp" alt="Капли воды на капоте">
+<img src="13.webp" alt="Чёрный Porsche на улице">
+</div>
+<header><a class="brand" href="#top"><svg viewBox="0 0 42 36" width="40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1H32L42 18 30 35H10L0 18ZM16 8L9 18 14 28H26L33 18 28 8Z"/><path d="M26 4H32L15 33H9Z"/></svg>OBSIDIAN</a>
+<nav><a href="#services">Услуги</a><a href="#finish">До и после</a><a href="#estimate">Стоимость</a></nav>
+<a href="#estimate" class="outline">Подобрать уход <span style="display:inline-block;transform:rotate(-45deg)">→</span></a></header>
+<div class="stage" aria-live="polite">
+<small>Студия детейлинга</small>
+<h1>Глубина<br>цвета<span>.</span></h1>
+<a class="cta" href="#finish">Сравнить до и после <span>↓</span></a>
+</div>
+<div class="controls"><div class="count"><b>01</b><i></i>03</div>
+<button aria-label="Предыдущий кадр">←</button><button aria-label="Следующий кадр">→</button></div>
+</section>
+<section class="block" id="services"><small>01 / Услуги</small><h2>Уход за кузовом<span>.</span></h2>
+<div class="layout"><img src="9.webp" alt="Гидрофобный эффект на лаке" loading="lazy" id="detail">
+<div id="list"></div></div></section>
+<section class="block" id="finish"><small>02 / До и после</small><h2>Эффект полировки<span>.</span></h2>
+<div class="split">
+<img src="10.webp" alt="Кузов автомобиля с глубоким блеском">
+<div class="before"><img src="10.webp" alt=""></div>
+<strong>До</strong><strong>После</strong><div class="line"><b>↔</b></div>
+<input type="range" min="0" max="100" value="48" aria-label="Доля изображения до полировки">
+</div>
+<p>Двигайте разделитель, чтобы сравнить блеск и контраст. Эффект смоделирован на одной фотографии.</p></section>
+<section class="block" id="estimate"><small>03 / Стоимость</small><h2>Соберите комплекс<span>.</span></h2>
+<div class="layout"><div><label for="type">Класс автомобиля</label><select id="type"><option value="1">Купе или седан</option><option value="1.2">Кроссовер</option><option value="1.4">Внедорожник</option></select>
+<div id="options"></div></div>
+<aside><div>Ориентировочная стоимость</div><output aria-live="polite"></output><p id="time"></p>
+<button class="cta" id="book">Оформить заявку <span style="display:inline-block;transform:rotate(-45deg)">→</span></button><p>Демонстрационные цены. Заявки остаются в браузере.</p></aside></div></section>
+</main>
+<footer><a href="#top">OBSIDIAN ↑</a><a href="../#work">Концепт для портфолио Doreen →</a></footer>
+<dialog aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><small>Демо-заявка</small><h3 id="title">Ваш комплекс</h3><p id="summary"></p>
+<form><label for="day">Удобная дата</label><input id="day" type="date" required>
+<label for="slot">Время приёма</label><select id="slot"><option>09:00</option><option>12:00</option><option>15:00</option></select>
+<button class="cta">Подтвердить выбор <span>→</span></button></form>
+<p id="result" role="status"></p><p>Это демонстрация. Реальной записи в студию нет.</p></dialog>
+</body></html>
