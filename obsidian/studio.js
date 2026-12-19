@@ -32,6 +32,34 @@ function compare(value){
  $('.line').hidden=cut===0||cut===100;
  modes.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.cut)===cut));
 }
+// Keep the native range for keyboard and assistive technology.
+// Map drags anywhere on the photo directly to the divider.
+let dragId=null;
+function dragTo(e){
+ const rect=split.getBoundingClientRect();
+ compare(Math.max(0,Math.min(100,Math.round((e.clientX-rect.left)*100/rect.width))));
+}
+split.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary || e.button!==0 || dragId!==null)return;
+ dragId=e.pointerId;
+ split.setPointerCapture(dragId);
+ if(e.pointerType==='mouse'){
+  e.preventDefault();
+  slider.focus({preventScroll:true});
+ }
+ dragTo(e);
+});
+split.addEventListener('pointermove',e=>{
+ if(e.pointerId===dragId)dragTo(e);
+});
+function endDrag(e){
+ if(e.pointerId!==dragId)return;
+ if(e.type==='pointerup')dragTo(e);
+ dragId=null;
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+ split.addEventListener(type,endDrag);
+}
 slider.oninput=()=>compare(slider.value);
 modes.forEach(btn=>btn.onclick=()=>compare(btn.dataset.cut));
 $('#zoom').onclick=e=>{
